@@ -73,13 +73,26 @@
             background-color: var(--secondary-color);
             border-color: var(--secondary-color);
         }
+        .page-section {
+            display: none;
+            padding: 20px;
+        }
+        .page-section.active {
+            display: block;
+        }
+        .login-form {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            padding: 30px;
+        }
     </style>
 </head>
 <body>
     <!-- নেভিগেশন বার -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
                 <i class="fas fa-school"></i> স্কুল ম্যানেজমেন্ট
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -88,134 +101,340 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#"><i class="fas fa-home"></i> হোম</a>
+                        <a class="nav-link active" href="#" onclick="showPage('home')"><i class="fas fa-home"></i> হোম</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#"><i class="fas fa-user-graduate"></i> শিক্ষার্থী</a>
+                        <a class="nav-link" href="#" onclick="showPage('students')"><i class="fas fa-user-graduate"></i> শিক্ষার্থী</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#"><i class="fas fa-chalkboard-teacher"></i> শিক্ষক</a>
+                        <a class="nav-link" href="#" onclick="showPage('teachers')"><i class="fas fa-chalkboard-teacher"></i> শিক্ষক</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#"><i class="fas fa-calendar-alt"></i> ইভেন্ট</a>
+                        <a class="nav-link" href="#" onclick="showPage('events')"><i class="fas fa-calendar-alt"></i> ইভেন্ট</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#"><i class="fas fa-address-book"></i> যোগাযোগ</a>
+                        <a class="nav-link" href="#" onclick="showPage('contact')"><i class="fas fa-address-book"></i> যোগাযোগ</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link btn btn-success btn-sm text-white ms-2" href="#"><i class="fas fa-sign-in-alt"></i> লগইন</a>
+                        <a class="nav-link btn btn-success btn-sm text-white ms-2" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fas fa-sign-in-alt"></i> লগইন</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- হিরো সেকশন -->
-    <div class="hero-section">
-        <div class="container text-center">
-            <h1 class="display-4 fw-bold">আমাদের স্কুল পরিচালনা ব্যবস্থা</h1>
-            <p class="lead">আধুনিক প্রযুক্তির মাধ্যমে স্কুল ব্যবস্থাপনাকে সহজ করুন</p>
-            <a href="#" class="btn btn-light btn-lg mt-3">আরও জানুন <i class="fas fa-arrow-right ms-2"></i></a>
+    <!-- হোম পেজ -->
+    <div id="home" class="page-section active">
+        <!-- হিরো সেকশন -->
+        <div class="hero-section">
+            <div class="container text-center">
+                <h1 class="display-4 fw-bold">আমাদের স্কুল পরিচালনা ব্যবস্থা</h1>
+                <p class="lead">আধুনিক প্রযুক্তির মাধ্যমে স্কুল ব্যবস্থাপনাকে সহজ করুন</p>
+                <a href="#features" class="btn btn-light btn-lg mt-3">আরও জানুন <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+
+        <!-- ফিচার সেকশন -->
+        <div class="container" id="features">
+            <h2 class="section-title">আমাদের সেবাসমূহ</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card feature-card text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>শিক্ষার্থী রেজিস্ট্রেশন</h3>
+                        <p>নতুন শিক্ষার্থীদের অনলাইনে রেজিস্ট্রেশন করার সুবিধা</p>
+                        <a href="#" class="btn btn-primary" onclick="showPage('students')">বিস্তারিত</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3>ক্লাস রুটিন</h3>
+                        <p>ক্লাসের রুটিন এবং সময়সূচী অনলাইনে দেখুন</p>
+                        <a href="#" class="btn btn-primary">বিস্তারিত</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>ফলাফল</h3>
+                        <p>পরীক্ষার ফলাফল অনলাইনে দেখুন এবং ডাউনলোড করুন</p>
+                        <a href="#" class="btn btn-primary">বিস্তারিত</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card feature-card text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3>উপস্থিতি</h3>
+                        <p>শিক্ষার্থীদের উপস্থিতির রেকর্ড সংরক্ষণ করুন</p>
+                        <a href="#" class="btn btn-primary">বিস্তারিত</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>ডিজিটাল লাইব্রেরী</h3>
+                        <p>ই-বুক এবং স্টাডি মেটেরিয়াল এক্সেস করুন</p>
+                        <a href="#" class="btn btn-primary">বিস্তারিত</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>যোগাযোগ</h3>
+                        <p>শিক্ষক এবং অ্যাডমিনের সাথে সরাসরি যোগাযোগ করুন</p>
+                        <a href="#" class="btn btn-primary" onclick="showPage('contact')">বিস্তারিত</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- রেজিস্ট্রেশন সেকশন -->
+        <div class="container mt-5">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="mb-4">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">পূর্ণ নাম</label>
+                            <input type="text" class="form-control" id="name" placeholder="আপনার পুরো নাম লিখুন">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">ইমেইল ঠিকানা</label>
+                            <input type="email" class="form-control" id="email" placeholder="আপনার ইমেইল লিখুন">
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">মোবাইল নম্বর</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="আপনার মোবাইল নম্বর লিখুন">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">পাসওয়ার্ড</label>
+                            <input type="password" class="form-control" id="password" placeholder="একটি শক্তিশালী পাসওয়ার্ড দিন">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">রেজিস্টার করুন</button>
+                    </form>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1524178232409-7ce3b2ebc504?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="img-fluid rounded" alt="Registration Image">
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- ফিচার সেকশন -->
-    <div class="container">
-        <h2 class="section-title">আমাদের সেবাসমূহ</h2>
-        <div class="row">
-            <div class="col-md-4">
-                <div class="card feature-card text-center p-4">
-                    <div class="feature-icon">
-                        <i class="fas fa-user-graduate"></i>
+    <!-- শিক্ষার্থী পেজ -->
+    <div id="students" class="page-section">
+        <div class="container mt-5">
+            <h2 class="section-title">শিক্ষার্থী তথ্য</h2>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card p-4">
+                        <h3><i class="fas fa-user-graduate me-2"></i> শিক্ষার্থী রেজিস্ট্রেশন</h3>
+                        <p>নতুন শিক্ষার্থীদের জন্য রেজিস্ট্রেশন ফর্ম:</p>
+                        <form class="row g-3">
+                            <div class="col-md-6">
+                                <label for="studentName" class="form-label">শিক্ষার্থীর নাম</label>
+                                <input type="text" class="form-control" id="studentName">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fatherName" class="form-label">পিতার নাম</label>
+                                <input type="text" class="form-control" id="fatherName">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="studentClass" class="form-label">শ্রেণী</label>
+                                <select class="form-select" id="studentClass">
+                                    <option selected>নির্বাচন করুন...</option>
+                                    <option>১ম শ্রেণী</option>
+                                    <option>২য় শ্রেণী</option>
+                                    <option>৩য় শ্রেণী</option>
+                                    <option>৪র্থ শ্রেণী</option>
+                                    <option>৫ম শ্রেণী</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="rollNumber" class="form-label">রোল নম্বর</label>
+                                <input type="number" class="form-control" id="rollNumber">
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">জমা দিন</button>
+                                <button type="button" class="btn btn-secondary ms-2" onclick="showPage('home')">হোমে ফিরে যান</button>
+                            </div>
+                        </form>
                     </div>
-                    <h3>শিক্ষার্থী রেজিস্ট্রেশন</h3>
-                    <p>নতুন শিক্ষার্থীদের অনলাইনে রেজিস্ট্রেশন করার সুবিধা</p>
-                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card feature-card text-center p-4">
-                    <div class="feature-icon">
-                        <i class="fas fa-calendar-check"></i>
-                    </div>
-                    <h3>ক্লাস রুটিন</h3>
-                    <p>ক্লাসের রুটিন এবং সময়সূচী অনলাইনে দেখুন</p>
-                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card feature-card text-center p-4">
-                    <div class="feature-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>ফলাফল</h3>
-                    <p>পরীক্ষার ফলাফল অনলাইনে দেখুন এবং ডাউনলোড করুন</p>
-                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="row mt-4">
-            <div class="col-md-4">
-                <div class="card feature-card text-center p-4">
-                    <div class="feature-icon">
-                        <i class="fas fa-clipboard-list"></i>
-                    </div>
-                    <h3>উপস্থিতি</h3>
-                    <p>শিক্ষার্থীদের উপস্থিতির রেকর্ড সংরক্ষণ করুন</p>
-                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card feature-card text-center p-4">
-                    <div class="feature-icon">
-                        <i class="fas fa-book"></i>
-                    </div>
-                    <h3>ডিজিটাল লাইব্রেরী</h3>
-                    <p>ই-বুক এবং স্টাডি মেটেরিয়াল এক্সেস করুন</p>
-                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card feature-card text-center p-4">
-                    <div class="feature-icon">
-                        <i class="fas fa-comments"></i>
-                    </div>
-                    <h3>যোগাযোগ</h3>
-                    <p>শিক্ষক এবং অ্যাডমিনের সাথে সরাসরি যোগাযোগ করুন</p>
-                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- রেজিস্ট্রেশন সেকশন -->
-    <div class="container mt-5">
-        <div class="row align-items-center">
-            <div class="col-md-6">
-                <h2 class="mb-4">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
-                <form>
-                    <div class="mb-3">
-                        <label for="name" class="form-label">পূর্ণ নাম</label>
-                        <input type="text" class="form-control" id="name" placeholder="আপনার পুরো নাম লিখুন">
+    <!-- শিক্ষক পেজ -->
+    <div id="teachers" class="page-section">
+        <div class="container mt-5">
+            <h2 class="section-title">শিক্ষক তথ্য</h2>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card p-4">
+                        <h3><i class="fas fa-chalkboard-teacher me-2"></i> শিক্ষকবৃন্দ</h3>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>নাম</th>
+                                        <th>বিষয়</th>
+                                        <th>ইমেইল</th>
+                                        <th>মোবাইল</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>ড. রহিমা খাতুন</td>
+                                        <td>গণিত</td>
+                                        <td>rahima@school.edu</td>
+                                        <td>০১৭১২৩৪৫৬৭৮</td>
+                                    </tr>
+                                    <tr>
+                                        <td>প্রফেসর করিম উদ্দিন</td>
+                                        <td>ইংরেজি</td>
+                                        <td>karim@school.edu</td>
+                                        <td>০১৮৯৮৭৬৫৪৩২</td>
+                                    </tr>
+                                    <tr>
+                                        <td>আনিসা আহমেদ</td>
+                                        <td>বিজ্ঞান</td>
+                                        <td>anisa@school.edu</td>
+                                        <td>০১৯১২৩৪৫৬৭৮</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="btn btn-secondary mt-3" onclick="showPage('home')">হোমে ফিরে যান</button>
                     </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">ইমেইল ঠিকানা</label>
-                        <input type="email" class="form-control" id="email" placeholder="আপনার ইমেইল লিখুন">
-                    </div>
-                    <div class="mb-3">
-                        <label for="phone" class="form-label">মোবাইল নম্বর</label>
-                        <input type="tel" class="form-control" id="phone" placeholder="আপনার মোবাইল নম্বর লিখুন">
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">পাসওয়ার্ড</label>
-                        <input type="password" class="form-control" id="password" placeholder="একটি শক্তিশালী পাসওয়ার্ড দিন">
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">রেজিস্টার করুন</button>
-                </form>
+                </div>
             </div>
-            <div class="col-md-6">
-                <img src="https://images.unsplash.com/photo-1524178232409-7ce3b2ebc504?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="img-fluid rounded" alt="Registration Image">
+        </div>
+    </div>
+
+    <!-- ইভেন্ট পেজ -->
+    <div id="events" class="page-section">
+        <div class="container mt-5">
+            <h2 class="section-title">স্কুল ইভেন্ট</h2>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card p-4">
+                        <h3><i class="fas fa-calendar-alt me-2"></i> আসন্ন ইভেন্টসমূহ</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">বার্ষিক ক্রীড়া প্রতিযোগিতা</h5>
+                                        <p class="card-text"><i class="fas fa-calendar me-2"></i> তারিখ: ১৫ ডিসেম্বর, ২০২৩</p>
+                                        <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i> স্থান: স্কুল মাঠ</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">সাংস্কৃতিক সন্ধ্যা</h5>
+                                        <p class="card-text"><i class="fas fa-calendar me-2"></i> তারিখ: ২৫ ডিসেম্বর, ২০২3</p>
+                                        <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i> স্থান: স্কুল অডিটোরিয়াম</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="showPage('home')">হোমে ফিরে যান</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- যোগাযোগ পেজ -->
+    <div id="contact" class="page-section">
+        <div class="container mt-5">
+            <h2 class="section-title">যোগাযোগ</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card p-4">
+                        <h3><i class="fas fa-address-book me-2"></i> আমাদের সাথে যোগাযোগ করুন</h3>
+                        <form>
+                            <div class="mb-3">
+                                <label for="contactName" class="form-label">আপনার নাম</label>
+                                <input type="text" class="form-control" id="contactName">
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactEmail" class="form-label">ইমেইল ঠিকানা</label>
+                                <input type="email" class="form-control" id="contactEmail">
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactMessage" class="form-label">বার্তা</label>
+                                <textarea class="form-control" id="contactMessage" rows="5"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">পাঠান</button>
+                            <button type="button" class="btn btn-secondary ms-2" onclick="showPage('home')">হোমে ফিরে যান</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <h4>যোগাযোগ তথ্য</h4>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> ১২৩/ক, স্কুল রোড, ঢাকা</p>
+                        <p><i class="fas fa-phone me-2"></i> +৮৮০ ১৭XX-XXXXXX</p>
+                        <p><i class="fas fa-envelope me-2"></i> info@school.edu.bd</p>
+                        <hr>
+                        <h4>অনুসরণ করুন</h4>
+                        <div class="d-flex">
+                            <a href="#" class="text-dark me-3"><i class="fab fa-facebook-f fa-2x"></i></a>
+                            <a href="#" class="text-dark me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                            <a href="#" class="text-dark"><i class="fab fa-youtube fa-2x"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- লগইন মোডাল -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content login-form">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">লগইন করুন</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">ইমেইল ঠিকানা</label>
+                            <input type="email" class="form-control" id="loginEmail" placeholder="আপনার ইমেইল লিখুন">
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">পাসওয়ার্ড</label>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="আপনার পাসওয়ার্ড লিখুন">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">আমাকে মনে রাখুন</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">লগইন করুন</button>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <p>অ্যাকাউন্ট নেই? <a href="#">রেজিস্ট্রেশন করুন</a></p>
+                </div>
             </div>
         </div>
     </div>
@@ -251,5 +470,64 @@
 
     <!-- JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // পেজ নেভিগেশন ফাংশন
+        function showPage(pageId) {
+            // সব পেজ লুকানো
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // নির্বাচিত পেজ দেখানো
+            document.getElementById(pageId).classList.add('active');
+            
+            // নেভিগেশন লিঙ্ক এক্টিভ ক্লাস আপডেট
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // URL হ্যাশ আপডেট
+            window.location.hash = pageId;
+            
+            // পেজের উপরে স্ক্রল
+            window.scrollTo(0, 0);
+        }
+        
+        // URL হ্যাশ অনুযায়ী পেজ লোড
+        function loadPageFromHash() {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showPage(hash);
+            } else {
+                showPage('home');
+            }
+        }
+        
+        // পেজ লোড হলে এবং হ্যাশ পরিবর্তন হলে
+        window.addEventListener('load', loadPageFromHash);
+        window.addEventListener('hashchange', loadPageFromHash);
+        
+        // ফর্ম সাবমিশন হ্যান্ডলিং
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('ফর্ম সাবমিট করা হয়েছে! (ডেমো)');
+                });
+            });
+            
+            // ফিচার কার্ডগুলিতে এনিমেশন যোগ
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 0.5rem 2rem 0 rgba(58, 59, 69, 0.2)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15)';
+                });
+            });
+        });
+    </script>
 </body>
 </html>
