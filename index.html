@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>স্কুল ম্যানেজমেন্ট সিস্টেম</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #1cc88a;
+            --light-color: #f8f9fc;
+            --dark-color: #5a5c69;
+        }
+        body {
+            font-family: 'Nirmala UI', Arial, sans-serif;
+            background-color: #f8f9fc;
+        }
+        .navbar {
+            background-color: var(--primary-color);
+        }
+        .hero-section {
+            background: linear-gradient(to right, rgba(78, 115, 223, 0.9), rgba(78, 115, 223, 0.7)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 30px;
+        }
+        .feature-card {
+            border-radius: 10px;
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+            border: none;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .btn-success {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- নেভিগেশন বার -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-school"></i> স্কুল ম্যানেজমেন্ট
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-home"></i> হোম</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-user-graduate"></i> শিক্ষার্থী</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-chalkboard-teacher"></i> শিক্ষক</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-calendar-alt"></i> ইভেন্ট</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-address-book"></i> যোগাযোগ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-success btn-sm text-white ms-2" href="#"><i class="fas fa-sign-in-alt"></i> লগইন</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- হিরো সেকশন -->
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">আমাদের স্কুল পরিচালনা ব্যবস্থা</h1>
+            <p class="lead">আধুনিক প্রযুক্তির মাধ্যমে স্কুল ব্যবস্থাপনাকে সহজ করুন</p>
+            <a href="#" class="btn btn-light btn-lg mt-3">আরও জানুন <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+    </div>
+
+    <!-- ফিচার সেকশন -->
+    <div class="container">
+        <h2 class="section-title">আমাদের সেবাসমূহ</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card feature-card text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>শিক্ষার্থী রেজিস্ট্রেশন</h3>
+                    <p>নতুন শিক্ষার্থীদের অনলাইনে রেজিস্ট্রেশন করার সুবিধা</p>
+                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>ক্লাস রুটিন</h3>
+                    <p>ক্লাসের রুটিন এবং সময়সূচী অনলাইনে দেখুন</p>
+                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>ফলাফল</h3>
+                    <p>পরীক্ষার ফলাফল অনলাইনে দেখুন এবং ডাউনলোড করুন</p>
+                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card feature-card text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>উপস্থিতি</h3>
+                    <p>শিক্ষার্থীদের উপস্থিতির রেকর্ড সংরক্ষণ করুন</p>
+                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>ডিজিটাল লাইব্রেরী</h3>
+                    <p>ই-বুক এবং স্টাডি মেটেরিয়াল এক্সেস করুন</p>
+                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>যোগাযোগ</h3>
+                    <p>শিক্ষক এবং অ্যাডমিনের সাথে সরাসরি যোগাযোগ করুন</p>
+                    <a href="#" class="btn btn-primary">বিস্তারিত</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- রেজিস্ট্রেশন সেকশন -->
+    <div class="container mt-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 class="mb-4">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+                <form>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">পূর্ণ নাম</label>
+                        <input type="text" class="form-control" id="name" placeholder="আপনার পুরো নাম লিখুন">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">ইমেইল ঠিকানা</label>
+                        <input type="email" class="form-control" id="email" placeholder="আপনার ইমেইল লিখুন">
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">মোবাইল নম্বর</label>
+                        <input type="tel" class="form-control" id="phone" placeholder="আপনার মোবাইল নম্বর লিখুন">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">পাসওয়ার্ড</label>
+                        <input type="password" class="form-control" id="password" placeholder="একটি শক্তিশালী পাসওয়ার্ড দিন">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">রেজিস্টার করুন</button>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <img src="https://images.unsplash.com/photo-1524178232409-7ce3b2ebc504?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="img-fluid rounded" alt="Registration Image">
+            </div>
+        </div>
+    </div>
+
+    <!-- ফুটার -->
+    <footer class="text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>স্কুল ম্যানেজমেন্ট সিস্টেম</h5>
+                    <p>শিক্ষাকে ডিজিটাল করার লক্ষ্যে আমাদের এই প্রচেষ্টা</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>যোগাযোগ</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> ১২৩/ক, ঢাকা, বাংলাদেশ</p>
+                    <p><i class="fas fa-phone me-2"></i> +৮৮০ ১৭XX-XXXXXX</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@school.edu.bd</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>আমাদের অনুসরণ করুন</h5>
+                    <div class="d-flex justify-content-center">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4" style="background-color: rgba(255,255,255,0.2)">
+            <p>&copy; ২০২৩ স্কুল ম্যানেজমেন্ট সিস্টেম। সকল права защищены।</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
